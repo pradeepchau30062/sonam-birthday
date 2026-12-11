@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd3e3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>A Surprise For You 💖</title>
+  <meta name="description" content="A little birthday surprise.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+
+  <div id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div id="loader"><div class="loader-heart">💖</div></div>
+
+  <main id="ui">
+    <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Sound">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="on" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6M22 9l-6 6"/>
+      </svg>
+    </button>
+
+    <!-- 1 · PIN -->
+    <section class="screen active" id="s-pin">
+      <header class="top center">
+        <p class="script title-lg" id="pinTitle"></p>
+      </header>
+      <div class="pin-panel glass">
+        <p class="eyebrow">Enter passcode</p>
+        <div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+        <p class="hint" id="pinHint"></p>
+        <div class="keypad" id="keypad"></div>
+      </div>
+    </section>
+
+    <!-- 2 · Balloons -->
+    <section class="screen" id="s-balloons">
+      <header class="top">
+        <p class="script title-md" id="balloonTitle">Pop all 4 balloons</p>
+        <span class="pill" id="balloonCount">0 / 4</span>
+      </header>
+      <div class="bottom">
+        <p class="script reveal" id="balloonMsg"></p>
+        <button class="btn" id="balloonNext">Continue <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- 3 · Bouquet -->
+    <section class="screen" id="s-bouquet">
+      <header class="top">
+        <p class="script title-md" id="bouquetTitle"></p>
+      </header>
+      <div class="bottom">
+        <p class="caption" id="bouquetCaption"></p>
+        <button class="btn" id="bouquetNext">Continue <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- 4 · Photos -->
+    <section class="screen" id="s-gallery">
+      <header class="top center">
+        <p class="script title-md" id="galleryTitle"></p>
+        <p class="caption">(Swipe the cards)</p>
+      </header>
+      <div class="deck-wrap"><div class="deck" id="deck"></div></div>
+      <div class="bottom">
+        <div class="progress" id="galleryDots"></div>
+        <button class="btn" id="galleryNext">Continue <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- 5 · Letter -->
+    <section class="screen" id="s-letter">
+      <header class="top center">
+        <p class="script title-md" id="letterTitle"></p>
+      </header>
+      <div class="env-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+          <div class="env-back"></div>
+          <div class="env-paper"><i></i><i></i><i></i><i></i></div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal"><span>♥</span></div>
+        </div>
+        <p class="caption tap-hint" id="envHint">Tap to open ✉️</p>
+      </div>
+      <div class="paper-wrap" id="paperWrap">
+        <article class="paper" id="paper">
+          <div class="paper-heart">♥</div>
+          <div class="paper-text" id="paperText"></div>
+        </article>
+        <button class="btn" id="letterNext">Continue <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- 6 · Gift + cake + finale -->
+    <section class="screen" id="s-gift">
+      <header class="top center">
+        <p class="script title-md" id="giftTitle"></p>
+        <p class="caption pulse" id="giftHint"></p>
+      </header>
+      <button class="gift-tap" id="giftTap" aria-label="Open the gift"></button>
+      <div class="bottom gift-bottom">
+        <div class="mic-meter" id="micMeter"><i id="micFill"></i></div>
+        <button class="btn ghost" id="blowBtn">Can't blow? Tap here 💨</button>
+      </div>
+      <div class="final" id="final">
+        <p class="final-top">Happy Birthday</p>
+        <p class="script final-name" id="finalName"></p>
+        <p class="final-age" id="finalAge"></p>
+        <p class="final-line" id="finalLine"></p>
+        <div class="final-actions">
+          <button class="btn ghost" id="replayBtn">Replay 💫</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;font-family:sans-serif">Please enable JavaScript to open your surprise 💖</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

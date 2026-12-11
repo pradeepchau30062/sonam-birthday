@@ -1,0 +1,3 @@
+Optional: put a song named  song.mp3  in this folder and it plays softly in the
+background once she taps the first number on the PIN screen.
+(Keep it under ~5 MB. If there is no song.mp3, the site simply skips it.)
