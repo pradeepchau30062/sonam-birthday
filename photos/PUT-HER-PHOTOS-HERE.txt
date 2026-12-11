@@ -1,7 +1,0 @@
-Put 8-12 of her photos in this folder and name them:
-
-   1.jpg  2.jpg  3.jpg  4.jpg ... up to 20.jpg
-
-(.jpg, .jpeg, .png or .webp all work. Numbers must go 1,2,3... with no gaps.)
-Tip: resize photos to about 1200px wide first so the page loads fast on mobile data.
-Captions under each photo can be changed in js/config.js ("captions").
